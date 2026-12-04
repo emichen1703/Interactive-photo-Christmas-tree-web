@@ -1,0 +1,89 @@
+:root{color-scheme:dark;font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:#fff2d4;background:#01130e;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #e2ba78;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.64}
+.studio{width:100%;height:100vh;height:100dvh;display:grid;grid-template-columns:40% minmax(0,1fr);overflow:hidden}
+.camera,.scene{position:relative;min-width:0;min-height:0;overflow:hidden}
+.camera{background:#071812;display:grid;place-items:center;border-right:1px solid #a0b8aa16}
+.camera-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);visibility:hidden}
+.camera-video.active{visibility:visible}
+.camera-video.fit{object-fit:contain}
+.scene{background:#01130e;touch-action:none;user-select:none;cursor:grab}
+.scene:active{cursor:grabbing}
+.scene canvas{display:block}
+.camera-start{position:relative;z-index:1;text-align:center;max-width:100%;padding:0 10px}
+.camera-start-button,.camera-actions button{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:1px solid #b899664f;color:#f9e9c5;background:#14271d;border-radius:7px;padding:12px 15px}
+.camera-start-button:hover,.camera-actions button:hover{background:#243a29}
+.camera-start-button{font-size:clamp(12px,1.48vw,16px);white-space:nowrap}
+.camera-start p,.camera-actions p{font-size:13px;line-height:1.55;color:#f7c399;margin:11px 0 0}
+.camera-actions{position:absolute;right:12px;bottom:12px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;max-width:calc(100% - 24px)}
+.camera-actions button{padding:9px;background:#071812e8}
+.camera-actions p{width:100%;padding:7px;background:#071812e8;border-radius:5px}
+.webgl-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;margin:20px}
+.context-menu,.dialog{color:#f6e8cc;border:1px solid #7e7256;background:#13241c;box-shadow:0 14px 40px #0008}
+.context-menu{position:fixed;z-index:5;display:grid;gap:3px;width:174px;padding:7px;border-radius:9px}
+.context-menu button,.dialog button,.upload{display:inline-flex;align-items:center;gap:8px;border:1px solid #c6ab6942;padding:8px 10px;border-radius:6px;color:inherit;background:#ffffff08}
+.context-menu button{border-color:transparent;background:none;text-align:left;padding:9px 8px;font-size:14px}
+.context-menu button:hover,.dialog button:hover,.upload:hover{background:#ffffff16}
+.dialog{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:13px}
+.dialog::backdrop{background:#000a}
+.dialog header,.dialog footer{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dialog h1{font-size:23px;margin:0}
+.dialog h2{font-size:16px;margin:18px 0 6px;color:#f1ca89}
+.dialog p{color:#dbd7c6;font-size:14px;line-height:1.6;margin:7px 0}
+.guide dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-bottom:0}
+.guide dl div{display:flex;align-items:center;gap:8px;font-size:13px}
+.guide dt{flex-shrink:0}
+.guide dd{margin:0}
+kbd{display:inline-block;min-width:24px;padding:4px;border:1px solid #fff3;border-radius:4px;text-align:center}
+.editor{width:min(680px,calc(100% - 24px))}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.photo-edit{position:relative;display:grid;gap:7px;padding:8px;border-radius:5px;color:#342c20;background:#fbefd6}
+.photo-edit img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#213e32}
+.upload{position:absolute;top:13px;right:13px;background:#13241cdb;color:#fff3d5;font-size:13px;cursor:pointer}
+.upload:hover{background:#13241c}
+.upload input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.upload:focus-within{outline:2px solid #e2ba78}
+.caption{width:100%;min-width:0;background:#fff8e8;color:#332a1d;border:1px solid #d4c4a6;border-radius:4px;padding:6px;font-size:14px}
+.dialog .dialog-error{color:#ffb09a}
+.dialog .primary{background:#ead19d;color:#1b271d;border-color:#ead19d;font-weight:650}
+.dialog .primary:hover{background:#ffe1a8}
+@media(max-width:700px){.studio{grid-template-columns:38% minmax(0,1fr)}.camera-start-button{gap:5px;padding:10px 8px}.camera-start-button svg{width:15px}.camera-actions{bottom:8px;right:8px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.christmas-stage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding-bottom:48px;background:#01130e}
+@font-face{font-family:Cormorant;src:url('/fonts/cormorant-medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url('/fonts/cormorant-medium-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+.christmas-heading{display:grid;place-items:center;gap:5px;padding:clamp(12px,3vh,28px) 8px 0;text-align:center;color:#f7dfad}
+.christmas-heading h1{margin:0;font-family:Cormorant,Georgia,serif;font-size:clamp(24px,5.9vw,84px);font-weight:500;letter-spacing:-.045em;line-height:.98;text-shadow:0 2px 30px #e7ab603d}
+.christmas-heading em{color:#ffeac1}
+.christmas-heading p{margin:0;color:#ccb994;font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(11px,1.25vw,15px);letter-spacing:.24em;padding-left:.24em}
+.christmas-music{position:absolute;right:clamp(8px,2vw,23px);bottom:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:calc(100% - 16px)}
+.christmas-music button{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:6px;border:1px solid #b899665f;background:#14271d;color:#f9e9c5;font-size:13px}
+.christmas-music button:hover{background:#243a29}
+.christmas-music [role=status]{color:#f7c399;font-size:12px}
+.gesture-status{position:absolute;top:12px;left:10px;right:10px;width:fit-content;max-width:calc(100% - 20px);display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:6px;background:#071812e8;color:#f9e9c5;font-size:12px;line-height:1.4;pointer-events:none}
+.gesture-status span{flex:none;width:7px;height:7px;border-radius:50%;background:#e3b770}
+.gesture-status span[data-tracking=true]{background:#91e2ad}
+.batch-upload{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:6px;background:#ead19d;color:#1b271d;font-weight:650;cursor:pointer}
+.batch-upload:focus-within{outline:2px solid #e2ba78;outline-offset:3px}
+.batch-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:360px){.christmas-music button{font-size:12px;padding:7px;gap:4px}.christmas-music button svg{width:13px}}
+.studio,.welcome{position:relative}
+.welcome{height:100vh;height:100dvh;overflow:auto}
+.greeting{min-height:100%;display:grid;place-items:center;padding:28px 18px 66px;background:radial-gradient(ellipse at 50% 24%,#1c3b2a 0%,#0b2118 48%,#01130e 78%)}
+.greeting-card{width:min(100%,580px);padding:clamp(24px,6vw,52px) 16px;text-align:center;border:1px solid #be9d5e68;border-radius:12px;background:linear-gradient(145deg,#12291e,#091c14);box-shadow:0 20px 80px #0005}
+.greeting-sparkle{color:#edc789;margin-bottom:13px}
+.greeting h1{margin:0;color:#f7dfad;font-family:Cormorant,Georgia,serif;font-weight:500;font-size:clamp(43px,9vw,88px);letter-spacing:-.05em;line-height:.92}
+.greeting h1 em{color:#ffe9be}
+.greeting p{margin:13px 0 30px;color:#d6c6a4;font-family:Georgia,serif;font-size:clamp(14px,2.7vw,17px);font-style:italic}
+.greeting form{display:grid;gap:10px;width:min(100%,310px);margin:auto;text-align:left}
+.greeting label{font-size:14px;color:#f4e0b8}
+.greeting input{width:100%;min-width:0;padding:11px;border:1px solid #c8a5687a;border-radius:6px;background:#091a13;color:#fff2d4}
+.greeting button{min-height:42px;padding:8px 10px;border:1px solid #e5c785;border-radius:6px;background:#e9cd94;color:#14251a;font-weight:650}
+.greeting button:disabled{cursor:default}
+.christmas-heading h1:focus{outline:none}
+.christmas-heading .recipient{font-family:Georgia,serif;font-style:italic;letter-spacing:.025em;padding:0;overflow-wrap:anywhere;max-width:100%}
+.christmas-heading .christmas-wish{font:400 clamp(10px,1.45vw,14px)/1.3 Georgia,serif;letter-spacing:0;padding:0;color:#ccb994}
+.photo-target-hint{position:absolute;bottom:5px;left:8px;right:8px;text-align:center;font-size:11px;color:#f5d298;pointer-events:none}
