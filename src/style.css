@@ -5,7 +5,7 @@ button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid #e2ba78;outline-offset:3px}
 button:disabled{cursor:wait;opacity:.64}
-.studio{width:100%;height:100vh;height:100dvh;display:grid;grid-template-columns:40% minmax(0,1fr);overflow:hidden}
+.studio{width:100%;height:100vh;height:100dvh;display:grid;grid-template-columns:28% minmax(0,1fr);overflow:hidden}
 .camera,.scene{position:relative;min-width:0;min-height:0;overflow:hidden}
 .camera{background:#071812;display:grid;place-items:center;border-right:1px solid #a0b8aa16}
 .camera-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);visibility:hidden}
@@ -51,7 +51,7 @@ kbd{display:inline-block;min-width:24px;padding:4px;border:1px solid #fff3;borde
 .dialog .dialog-error{color:#ffb09a}
 .dialog .primary{background:#ead19d;color:#1b271d;border-color:#ead19d;font-weight:650}
 .dialog .primary:hover{background:#ffe1a8}
-@media(max-width:700px){.studio{grid-template-columns:38% minmax(0,1fr)}.camera-start-button{gap:5px;padding:10px 8px}.camera-start-button svg{width:15px}.camera-actions{bottom:8px;right:8px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.studio{grid-template-columns:32% minmax(0,1fr)}.camera-start-button{gap:5px;padding:10px 8px}.camera-start-button svg{width:15px}.camera-actions{bottom:8px;right:8px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .christmas-stage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding-bottom:48px;background:#01130e}
 @font-face{font-family:Cormorant;src:url('/fonts/cormorant-medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Cormorant;src:url('/fonts/cormorant-medium-italic.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
@@ -87,3 +87,15 @@ kbd{display:inline-block;min-width:24px;padding:4px;border:1px solid #fff3;borde
 .christmas-heading .recipient{font-family:Georgia,serif;font-style:italic;letter-spacing:.025em;padding:0;overflow-wrap:anywhere;max-width:100%}
 .christmas-heading .christmas-wish{font:400 clamp(10px,1.45vw,14px)/1.3 Georgia,serif;letter-spacing:0;padding:0;color:#ccb994}
 .photo-target-hint{position:absolute;bottom:5px;left:8px;right:8px;text-align:center;font-size:11px;color:#f5d298;pointer-events:none}
+
+.gesture-panel{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:14px;padding:clamp(8px,2vw,24px);overflow:auto;background:#071812;border-right:1px solid #a0b8aa16}
+.gesture-panel .camera{flex:none;width:100%;aspect-ratio:4/3;max-height:32vh;min-height:115px;border:1px solid #b8996652;border-radius:8px;background:#0c2118}
+.gesture-guide{padding:12px;border:1px solid #b8996635;border-radius:8px;background:#10251b}
+.gesture-guide h2{margin:0;color:#f7dfad;font-size:clamp(13px,1.35vw,17px)}
+.gesture-guide p{margin:7px 0 10px;color:#d1c3a4;font-size:clamp(11px,1.15vw,13px);line-height:1.45}
+.gesture-guide ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.gesture-guide li{display:flex;align-items:flex-start;gap:7px;font-size:clamp(11px,1.15vw,13px);line-height:1.4}
+.gesture-guide li>span:first-child{width:1.15em;flex:none;text-align:center;color:#e5bd7a}
+.gesture-result{display:block;color:#cbb997}
+@media(max-width:600px){.gesture-panel{gap:8px;padding:7px}.gesture-guide{padding:7px}.gesture-guide li{gap:4px}.gesture-panel .camera{min-height:125px}.gesture-panel .camera-start-button{white-space:normal;padding:6px;line-height:1.3}.gesture-panel .gesture-status{inset:5px 4px auto;max-width:calc(100% - 8px);padding:4px;font-size:10px}.gesture-panel .camera-actions{bottom:5px;right:5px;gap:4px;max-width:calc(100% - 10px)}.gesture-panel .camera-actions button{padding:4px}}
+@media(min-width:375px) and (max-width:600px){.gesture-panel .camera-start{padding-inline:4px}.gesture-panel .camera-start-button{white-space:nowrap}}

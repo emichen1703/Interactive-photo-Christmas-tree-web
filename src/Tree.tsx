@@ -268,7 +268,7 @@ function Scene({dispersed,photos,photosVisible,selected,showTarget,reset,pose,fr
   const focalDirection=useMemo(()=>new THREE.Vector3(),[])
   useEffect(()=>{
     const aspect=size.width/Math.max(1,size.height)
-    const distance=Math.max(9.35,7.05/Math.max(.13,aspect))
+    const distance=Math.max(8.95,6.1/Math.max(.13,aspect))
     camera.position.set(0,.69,distance)
     camera.updateProjectionMatrix()
     controls.current!.target.copy(center)
@@ -290,7 +290,7 @@ function Scene({dispersed,photos,photosVisible,selected,showTarget,reset,pose,fr
     }
     frontPhoto.current=candidate
   })
-  const fit=Math.max(9.35,7.05/Math.max(.13,size.width/Math.max(1,size.height)))
+  const fit=Math.max(8.95,6.1/Math.max(.13,size.width/Math.max(1,size.height)))
   return <>
     <ambientLight intensity={1.05}/>
     <directionalLight position={[3,5,4]} color="#ffdfae" intensity={3.1}/>
@@ -308,7 +308,7 @@ function Scene({dispersed,photos,photosVisible,selected,showTarget,reset,pose,fr
 }
 
 export function TreeScene(props:SceneProps){
-  return <Canvas dpr={[1,1.65]} camera={{position:[0,.69,9.35],fov:37,near:.1,far:125}} onPointerMissed={props.onBlank}
+  return <Canvas dpr={[1,1.65]} camera={{position:[0,.69,8.95],fov:37,near:.1,far:125}} onPointerMissed={props.onBlank}
     fallback={<p className="webgl-fallback">此浏览器无法启动 WebGL。</p>}>
     <Scene {...props}/>
   </Canvas>

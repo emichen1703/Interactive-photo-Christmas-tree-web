@@ -217,7 +217,19 @@ function App() {
   ]
   return <main className={recipient?"studio":"welcome"}>
     {!recipient ? <Greeting onOpen={setRecipient}/> : <>
-    <Camera requested={camera} onRequest={setCamera} pose={pose} gestureEnabled={!dialog&&!menu} rotationEnabled={selected===null} onSpread={setDispersed} onPinch={toggleFront}/>
+    <aside className="gesture-panel" aria-label="摄像头与手势指南">
+      <Camera requested={camera} onRequest={setCamera} pose={pose} gestureEnabled={!dialog&&!menu} rotationEnabled={selected===null} onSpread={setDispersed} onPinch={toggleFront}/>
+      <section className="gesture-guide" aria-labelledby="gesture-guide-title">
+        <h2 id="gesture-guide-title">手势指南</h2>
+        <p>开启摄像头，让一只手完整入镜。</p>
+        <ul>
+          <li><span aria-hidden="true">✋</span><span>张开手掌<span className="gesture-result">散开粒子</span></span></li>
+          <li><span aria-hidden="true">✊</span><span>握拳<span className="gesture-result">聚回圣诞树</span></span></li>
+          <li><span aria-hidden="true">↔</span><span>左右移手<span className="gesture-result">转动圣诞树</span></span></li>
+          <li><span aria-hidden="true">🤏</span><span>拇指和食指捏合<span className="gesture-result">打开金框照片，再捏收回</span></span></li>
+        </ul>
+      </section>
+    </aside>
     <div className="christmas-stage">
       <header className="christmas-heading" lang="en">
         <h1 ref={treeHeading} tabIndex={-1}>Merry <em>Christmas</em></h1>
